@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Profile - Thinkit</title>
+    <link rel="stylesheet" href="../../styles/global.css">
+    <link rel="stylesheet" href="../../styles/header.css">
+    <link rel="stylesheet" href="../../styles/footer.css">
+    <link rel="stylesheet" href="./profile.css">
+</head>
+
+<body>
+    <header>
+        <div class="header-top">
+            <div class="container flex-between">
+                <span>Delivering groceries in 10-15 minutes</span>
+                <span>📍 Your Location</span>
+            </div>
+        </div>
+
+        <div class="header-main">
+            <div class="container">
+                <div class="header-content">
+                    <a href="../../index.html" class="logo">🛒 Thinkit</a>
+                    <div class="search-bar">
+                        <input type="text" id="searchInput" placeholder="Search for products...">
+                        <button id="searchBtn">Search</button>
+                    </div>
+                    <div class="header-actions">
+                        <div class="header-action" id="cartBtn">
+                            <span class="action-icon">🛒</span>
+                            <span class="action-label">Cart</span>
+                            <span class="badge" id="cartBadge" style="display: none;">0</span>
+                        </div>
+                        <div class="header-action" id="profileBtn">
+                            <span class="action-icon">👤</span>
+                            <span class="action-label">Profile</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <nav>
+            <div class="container">
+                <ul class="nav-links">
+                    <li><a href="../../index.html">Home</a></li>
+                    <li><a href="../products/products.html">All Products</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section class="profile-section">
+            <div class="container">
+                <div class="profile-nav">
+                    <button class="tab-btn active" onclick="profile.switchTab('orders')">My Orders</button>
+                    <button class="tab-btn" onclick="profile.switchTab('account')">Account</button>
+                    <button class="tab-btn" onclick="profile.switchTab('addresses')">Addresses</button>
+                    <button class="tab-btn logout-btn" onclick="profile.logout()">Logout</button>
+                </div>
+
+                <div id="ordersTab" class="tab-content active">
+                    <div class="tab-section">
+                        <h2>My Orders</h2>
+                        <div id="ordersList" class="orders-list">
+                            <!-- Orders will be loaded here -->
+                        </div>
+                        <div id="noOrders" class="no-orders" style="display: none;">
+                            <p>No orders yet</p>
+                            <a href="../../index.html" class="btn-primary">Start Shopping</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="accountTab" class="tab-content">
+                    <div class="tab-section">
+                        <h2>Account Information</h2>
+                        <form id="accountForm">
+                            <div class="form-group">
+                                <label>Full Name</label>
+                                <input type="text" id="accountName" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Email</label>
+                                <input type="email" id="accountEmail" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Phone Number</label>
+                                <input type="tel" id="accountPhone" required>
+                            </div>
+                            <button type="submit" class="btn-secondary">Save Changes</button>
+                        </form>
+                    </div>
+                </div>
+
+                <div id="addressesTab" class="tab-content">
+                    <div class="tab-section">
+                        <h2>My Addresses</h2>
+                        <div id="addressesList" class="addresses-list">
+                            <!-- Addresses will be loaded here -->
+                        </div>
+                        <button class="btn-secondary" onclick="profile.addAddress()">+ Add New Address</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>About Thinkit</h3>
+                    <ul>
+                        <li><a href="#">About Us</a></li>
+                        <li><a href="#">Careers</a></li>
+                        <li><a href="#">Blog</a></li>
+                        <li><a href="#">Press</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Shop</h3>
+                    <ul>
+                        <li><a href="#">All Products</a></li>
+                        <li><a href="#">Vegetables</a></li>
+                        <li><a href="#">Dairy</a></li>
+                        <li><a href="#">Bakery</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Help & Support</h3>
+                    <ul>
+                        <li><a href="#">Contact Us</a></li>
+                        <li><a href="#">FAQ</a></li>
+                        <li><a href="#">Return Policy</a></li>
+                        <li><a href="#">Terms & Conditions</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Download App</h3>
+                    <ul>
+                        <li><a href="#">iOS</a></li>
+                        <li><a href="#">Android</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2026 Thinkit. All rights reserved.</p>
+                <div class="social-links">
+                    <a href="#">📘</a>
+                    <a href="#">𝕏</a>
+                    <a href="#">📷</a>
+                    <a href="#">▶️</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../../js/main.js"></script>
+    <script type="module">
+        import { StorageManager } from '../../js/utils/storage.js';
+
+        class ProfilePage {
+            constructor() {
+                this.currentTab = 'orders';
+                this.orders = [];
+                this.addresses = [];
+                this.init();
+            }
+
+            async init() {
+                this.setupEventListeners();
+                this.loadOrders();
+                this.loadAddresses();
+                this.updateCartBadge();
+                this.loadAccountInfo();
+            }
+
+            loadOrders() {
+                this.orders = JSON.parse(localStorage.getItem('thinkit_orders') || '[]');
+                this.renderOrders();
+            }
+
+            renderOrders() {
+                const ordersList = document.getElementById('ordersList');
+                const noOrders = document.getElementById('noOrders');
+
+                if (this.orders.length === 0) {
+                    if (ordersList) ordersList.style.display = 'none';
+                    if (noOrders) noOrders.style.display = 'block';
+                } else {
+                    if (noOrders) noOrders.style.display = 'none';
+                    if (ordersList) {
+                        ordersList.innerHTML = this.orders.reverse().map(order => `
+                            <div class="order-card">
+                                <div class="order-header">
+                                    <div>
+                                        <div class="order-id">Order #${order.id}</div>
+                                        <div class="order-date">${new Date(order.orderDate).toLocaleDateString()}</div>
+                                    </div>
+                                    <span class="order-status delivered">Delivered</span>
+                                </div>
+                                <div class="order-items">
+                                    ${order.items.map(item => `
+                                        <div class="order-item">
+                                            <span>${item.name} x ${item.quantity}</span>
+                                            <span>₹${(item.price * item.quantity).toFixed(2)}</span>
+                                        </div>
+                                    `).join('')}
+                                </div>
+                                <div class="order-total">
+                                    <span>Total:</span>
+                                    <span>₹${order.total.toFixed(2)}</span>
+                                </div>
+                                <div class="order-actions">
+                                    <button onclick="window.profilePage.viewOrderDetails('${order.id}')">View Details</button>
+                                    <button onclick="window.profilePage.reorderItems('${order.id}')">Reorder</button>
+                                </div>
+                            </div>
+                        `).join('');
+                    }
+                }
+            }
+
+            viewOrderDetails(orderId) {
+                const order = this.orders.find(o => o.id === orderId);
+                if (order) {
+                    const details = `Order #${order.id}\n\nAddress: ${order.deliveryAddress.address}, ${order.deliveryAddress.city}\nTotal: ₹${order.total.toFixed(2)}\nEstimated Delivery: ${order.estimatedDelivery}`;
+                    showToast(details, 'info');
+                }
+            }
+
+            reorderItems(orderId) {
+                const order = this.orders.find(o => o.id === orderId);
+                if (order) {
+                    order.items.forEach(item => {
+                        StorageManager.addToCart({ ...item, quantity: 1 });
+                    });
+                    this.updateCartBadge();
+                    showToast('Items added to cart!', 'success');
+                    window.location.href = '../cart/cart.html';
+                }
+            }
+
+            loadAddresses() {
+                const user = StorageManager.getUser();
+                this.addresses = (user && user.addresses) || [];
+                this.renderAddresses();
+            }
+
+            renderAddresses() {
+                const addressesList = document.getElementById('addressesList');
+                if (!addressesList) return;
+
+                if (this.addresses.length === 0) {
+                    addressesList.innerHTML = '<p style="color: #6b7280; padding: 20px 0;">No saved addresses. Add one to get started!</p>';
+                } else {
+                    addressesList.innerHTML = this.addresses.map(addr => `
+                        <div style="background: #f9fafb; padding: 15px; border-radius: 6px; margin-bottom: 12px;">
+                            <div style="display: flex; justify-content: space-between; align-items: start;">
+                                <div style="flex: 1;">
+                                    <h4 style="margin: 0 0 8px 0; color: #1f2937;">${addr.fullName}</h4>
+                                    <p style="margin: 0 0 4px 0; color: #6b7280; font-size: 14px;">${addr.address}</p>
+                                    <p style="margin: 0 0 4px 0; color: #6b7280; font-size: 14px;">${addr.city}, ${addr.postalCode}</p>
+                                    <p style="margin: 0; color: #6b7280; font-size: 14px;">${addr.phone}</p>
+                                    ${addr.isDefault ? '<span style="display: inline-block; margin-top: 8px; background: #12b981; color: white; padding: 2px 8px; border-radius: 3px; font-size: 12px;">Default</span>' : ''}
+                                </div>
+                                <div style="display: flex; gap: 8px;">
+                                    <button onclick="window.profilePage.editAddress('${addr.id}')" style="padding: 6px 12px; background: #e5e7eb; border: none; border-radius: 4px; cursor: pointer;">Edit</button>
+                                    <button onclick="window.profilePage.deleteAddress('${addr.id}')" style="padding: 6px 12px; background: #fee2e2; color: #dc2626; border: none; border-radius: 4px; cursor: pointer;">Delete</button>
+                                </div>
+                            </div>
+                        </div>
+                    `).join('');
+                }
+            }
+
+            addAddress() {
+                const fullName = prompt('Full Name:');
+                if (!fullName) return;
+
+                const address = prompt('Address:');
+                if (!address) return;
+
+                const city = prompt('City:');
+                if (!city) return;
+
+                const postalCode = prompt('Postal Code:');
+                if (!postalCode) return;
+
+                const phone = prompt('Phone Number:');
+                if (!phone) return;
+
+                const user = StorageManager.getUser();
+                if (!user.addresses) user.addresses = [];
+
+                user.addresses.push({
+                    id: Date.now().toString(),
+                    fullName,
+                    address,
+                    city,
+                    postalCode,
+                    phone,
+                    isDefault: user.addresses.length === 0
+                });
+
+                StorageManager.setUser(user);
+                this.loadAddresses();
+                showToast('Address added successfully!', 'success');
+            }
+
+            editAddress(addressId) {
+                const user = StorageManager.getUser();
+                const addrIdx = user.addresses.findIndex(a => a.id === addressId);
+                if (addrIdx === -1) return;
+
+                const addr = user.addresses[addrIdx];
+                const fullName = prompt('Full Name:', addr.fullName);
+                if (fullName === null) return;
+
+                const address = prompt('Address:', addr.address);
+                if (address === null) return;
+
+                const city = prompt('City:', addr.city);
+                if (city === null) return;
+
+                const postalCode = prompt('Postal Code:', addr.postalCode);
+                if (postalCode === null) return;
+
+                const phone = prompt('Phone Number:', addr.phone);
+                if (phone === null) return;
+
+                user.addresses[addrIdx] = { ...addr, fullName, address, city, postalCode, phone };
+                StorageManager.setUser(user);
+                this.loadAddresses();
+                showToast('Address updated!', 'success');
+            }
+
+            deleteAddress(addressId) {
+                if (!confirm('Are you sure you want to delete this address?')) return;
+
+                const user = StorageManager.getUser();
+                user.addresses = user.addresses.filter(a => a.id !== addressId);
+
+                // Set first address as default if available
+                if (user.addresses.length > 0 && !user.addresses.some(a => a.isDefault)) {
+                    user.addresses[0].isDefault = true;
+                }
+
+                StorageManager.setUser(user);
+                this.loadAddresses();
+                showToast('Address deleted', 'info');
+            }
+
+            switchTab(tabName) {
+                this.currentTab = tabName;
+
+                // Hide all tabs
+                const tabs = document.querySelectorAll('.tab-content');
+                tabs.forEach(tab => tab.classList.remove('active'));
+
+                const tabBtns = document.querySelectorAll('.tab-btn');
+                tabBtns.forEach(btn => btn.classList.remove('active'));
+
+                // Show selected tab
+                const selectedTab = document.getElementById(tabName + 'Tab');
+                if (selectedTab) selectedTab.classList.add('active');
+
+                // Activate button
+                if (event && event.target) {
+                    event.target.classList.add('active');
+                }
+
+                // Reload addresses if switching to addresses tab
+                if (tabName === 'addresses') {
+                    this.loadAddresses();
+                }
+            }
+
+            loadAccountInfo() {
+                const accountName = document.getElementById('accountName');
+                const accountEmail = document.getElementById('accountEmail');
+                const accountPhone = document.getElementById('accountPhone');
+
+                const user = StorageManager.getUser();
+
+                if (user) {
+                    if (accountName) accountName.value = user.name || '';
+                    if (accountEmail) accountEmail.value = user.email || '';
+                    if (accountPhone) accountPhone.value = user.phone || '';
+                } else {
+                    if (accountName) accountName.value = 'Guest User';
+                    if (accountEmail) accountEmail.value = '';
+                }
+
+                const accountForm = document.getElementById('accountForm');
+                if (accountForm) {
+                    accountForm.addEventListener('submit', (e) => {
+                        e.preventDefault();
+                        this.saveAccountInfo();
+                    });
+                }
+            }
+
+            saveAccountInfo() {
+                const accountName = document.getElementById('accountName');
+                const accountEmail = document.getElementById('accountEmail');
+                const accountPhone = document.getElementById('accountPhone');
+
+                if (!accountName || !accountEmail || !accountPhone) return;
+
+                if (!accountName.value.trim() || !accountEmail.value.trim() || !accountPhone.value.trim()) {
+                    showToast('Please fill in all fields', 'error');
+                    return;
+                }
+
+                const existingUser = StorageManager.getUser();
+                const user = {
+                    name: accountName.value.trim(),
+                    email: accountEmail.value.trim(),
+                    phone: accountPhone.value.trim(),
+                    addresses: existingUser?.addresses || []
+                };
+
+                StorageManager.setUser(user);
+                showToast('Account information saved successfully!', 'success');
+            }
+
+            logout() {
+                if (confirm('Are you sure you want to logout?')) {
+                    StorageManager.logout();
+                    showToast('Logged out successfully', 'success');
+                    window.location.href = '../../index.html';
+                }
+            }
+
+            setupEventListeners() {
+                const searchBtn = document.getElementById('searchBtn');
+                const searchInput = document.getElementById('searchInput');
+
+                if (searchBtn) {
+                    searchBtn.addEventListener('click', () => this.handleSearch());
+                }
+
+                if (searchInput) {
+                    searchInput.addEventListener('keypress', (e) => {
+                        if (e.key === 'Enter') {
+                            this.handleSearch();
+                        }
+                    });
+                }
+
+                const cartBtn = document.getElementById('cartBtn');
+                if (cartBtn) {
+                    cartBtn.addEventListener('click', () => {
+                        window.location.href = '../cart/cart.html';
+                    });
+                }
+            }
+
+            async handleSearch() {
+                const searchInput = document.getElementById('searchInput');
+                if (searchInput && searchInput.value.trim()) {
+                    window.location.href = `../products/products.html?search=${encodeURIComponent(searchInput.value.trim())}`;
+                }
+            }
+
+            updateCartBadge() {
+                const cart = StorageManager.getCart();
+                const badge = document.getElementById('cartBadge');
+
+                if (badge && cart.length > 0) {
+                    badge.textContent = cart.length.toString();
+                    badge.style.display = 'flex';
+                } else if (badge) {
+                    badge.style.display = 'none';
+                }
+            }
+        }
+
+        window.profilePage = new ProfilePage();
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wishlist - Thinkit</title>
+    <link rel="stylesheet" href="../../styles/global.css">
+    <link rel="stylesheet" href="../../styles/header.css">
+    <link rel="stylesheet" href="../../styles/footer.css">
+    <style>
+        .wishlist-section {
+            padding: 40px 20px;
+            min-height: 60vh;
+        }
+
+        .wishlist-section h1 {
+            color: #1f2937;
+            margin-bottom: 30px;
+            font-size: 28px;
+        }
+
+        .wishlist-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .wishlist-item {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            transition: transform 0.2s;
+        }
+
+        .wishlist-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+
+        .item-image {
+            width: 100%;
+            height: 180px;
+            background: #f3f4f6;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 60px;
+            position: relative;
+        }
+
+        .remove-btn {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: rgba(255,255,255,0.9);
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.2s;
+        }
+
+        .remove-btn:hover {
+            background: rgba(255,0,0,0.9);
+            color: white;
+        }
+
+        .item-details {
+            padding: 15px;
+        }
+
+        .item-details h3 {
+            margin: 0 0 8px 0;
+            color: #1f2937;
+            font-size: 16px;
+        }
+
+        .item-category {
+            color: #6b7280;
+            font-size: 12px;
+            margin-bottom: 10px;
+        }
+
+        .item-price {
+            font-size: 18px;
+            font-weight: bold;
+            color: #ffd700;
+            margin-bottom: 12px;
+        }
+
+        .item-actions {
+            display: flex;
+            gap: 8px;
+        }
+
+        .btn-add-cart {
+            flex: 1;
+            padding: 8px 12px;
+            background: #12b981;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 12px;
+            transition: background 0.2s;
+        }
+
+        .btn-add-cart:hover {
+            background: #059669;
+        }
+
+        .btn-view {
+            flex: 1;
+            padding: 8px 12px;
+            background: #f3f4f6;
+            color: #1f2937;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 12px;
+            transition: background 0.2s;
+        }
+
+        .btn-view:hover {
+            background: #e5e7eb;
+        }
+
+        .empty-wishlist {
+            text-align: center;
+            padding: 60px 20px;
+        }
+
+        .empty-icon {
+            font-size: 60px;
+            margin-bottom: 20px;
+        }
+
+        .empty-wishlist h2 {
+            color: #1f2937;
+            margin-bottom: 10px;
+        }
+
+        .empty-wishlist p {
+            color: #6b7280;
+            margin-bottom: 20px;
+        }
+
+        .btn-continue {
+            display: inline-block;
+            background: #ffd700;
+            color: #1f2937;
+            padding: 12px 30px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: background 0.2s;
+        }
+
+        .btn-continue:hover {
+            background: #ffed4e;
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="header-top">
+            <div class="container flex-between">
+                <span>Delivering groceries in 10-15 minutes</span>
+                <span>📍 Your Location</span>
+            </div>
+        </div>
+
+        <div class="header-main">
+            <div class="container">
+                <div class="header-content">
+                    <a href="../../index.html" class="logo">🛒 Thinkit</a>
+                    <div class="search-bar">
+                        <input type="text" id="searchInput" placeholder="Search for products...">
+                        <button id="searchBtn">Search</button>
+                    </div>
+                    <div class="header-actions">
+                        <div class="header-action" id="cartBtn">
+                            <span class="action-icon">🛒</span>
+                            <span class="action-label">Cart</span>
+                            <span class="badge" id="cartBadge" style="display: none;">0</span>
+                        </div>
+                        <div class="header-action" id="profileBtn">
+                            <span class="action-icon">👤</span>
+                            <span class="action-label">Profile</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <nav>
+            <div class="container">
+                <ul class="nav-links">
+                    <li><a href="../../index.html">Home</a></li>
+                    <li><a href="../products/products.html">All Products</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section class="wishlist-section">
+            <div class="container">
+                <h1>My Wishlist</h1>
+
+                <div id="wishlistContainer" class="wishlist-container">
+                    <!-- Wishlist items will be loaded here -->
+                </div>
+
+                <div id="emptyWishlist" class="empty-wishlist" style="display: none;">
+                    <div class="empty-icon">😕</div>
+                    <h2>Your wishlist is empty</h2>
+                    <p>Add products to your wishlist to keep track of items you like</p>
+                    <a href="../../index.html" class="btn-continue">Start Shopping</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>About Thinkit</h3>
+                    <ul>
+                        <li><a href="#">About Us</a></li>
+                        <li><a href="#">Careers</a></li>
+                        <li><a href="#">Blog</a></li>
+                        <li><a href="#">Press</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Shop</h3>
+                    <ul>
+                        <li><a href="#">All Products</a></li>
+                        <li><a href="#">Vegetables</a></li>
+                        <li><a href="#">Dairy</a></li>
+                        <li><a href="#">Bakery</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Help & Support</h3>
+                    <ul>
+                        <li><a href="#">Contact Us</a></li>
+                        <li><a href="#">FAQ</a></li>
+                        <li><a href="#">Return Policy</a></li>
+                        <li><a href="#">Terms & Conditions</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Download App</h3>
+                    <ul>
+                        <li><a href="#">iOS</a></li>
+                        <li><a href="#">Android</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2026 Thinkit. All rights reserved.</p>
+                <div class="social-links">
+                    <a href="#">📘</a>
+                    <a href="#">𝕏</a>
+                    <a href="#">📷</a>
+                    <a href="#">▶️</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../../js/main.js"></script>
+    <script type="module">
+        import { StorageManager } from '../../js/utils/storage.js';
+
+        class WishlistPage {
+            constructor() {
+                this.wishlist = [];
+                this.init();
+            }
+
+            async init() {
+                this.setupEventListeners();
+                this.loadWishlist();
+                this.updateCartBadge();
+            }
+
+            setupEventListeners() {
+                const searchBtn = document.getElementById('searchBtn');
+                const searchInput = document.getElementById('searchInput');
+                const cartBtn = document.getElementById('cartBtn');
+                const profileBtn = document.getElementById('profileBtn');
+
+                if (searchBtn) {
+                    searchBtn.addEventListener('click', () => this.handleSearch());
+                }
+
+                if (searchInput) {
+                    searchInput.addEventListener('keypress', (e) => {
+                        if (e.key === 'Enter') {
+                            this.handleSearch();
+                        }
+                    });
+                }
+
+                if (cartBtn) {
+                    cartBtn.addEventListener('click', () => {
+                        window.location.href = '../cart/cart.html';
+                    });
+                }
+
+                if (profileBtn) {
+                    profileBtn.addEventListener('click', () => {
+                        window.location.href = '../profile/profile.html';
+                    });
+                }
+            }
+
+            loadWishlist() {
+                this.wishlist = StorageManager.getWishlist();
+                this.renderWishlist();
+            }
+
+            renderWishlist() {
+                const container = document.getElementById('wishlistContainer');
+                const emptyMsg = document.getElementById('emptyWishlist');
+
+                if (this.wishlist.length === 0) {
+                    if (container) container.style.display = 'none';
+                    if (emptyMsg) emptyMsg.style.display = 'block';
+                } else {
+                    if (emptyMsg) emptyMsg.style.display = 'none';
+                    if (container) {
+                        container.style.display = 'grid';
+                        container.innerHTML = this.wishlist.map(product => `
+                            <div class="wishlist-item">
+                                <div class="item-image">
+                                    ${product.image}
+                                    <button class="remove-btn" onclick="window.wishlistPage.removeFromWishlist('${product.id}')">✕</button>
+                                </div>
+                                <div class="item-details">
+                                    <h3>${product.name}</h3>
+                                    <p class="item-category">${product.category || 'Product'}</p>
+                                    <div class="item-price">₹${product.price}</div>
+                                    <div class="item-actions">
+                                        <button class="btn-add-cart" onclick="window.wishlistPage.addToCart('${product.id}')">Add to Cart</button>
+                                        <button class="btn-view" onclick="window.location.href='../product-detail/product-detail.html?id=${product.id}'">View</button>
+                                    </div>
+                                </div>
+                            </div>
+                        `).join('');
+                    }
+                }
+            }
+
+            removeFromWishlist(productId) {
+                const product = this.wishlist.find(p => p.id === productId);
+                StorageManager.removeFromWishlist(productId);
+                if (product) {
+                    showToast(`${product.name} removed from wishlist`, 'info');
+                }
+                this.loadWishlist();
+            }
+
+            addToCart(productId) {
+                const product = this.wishlist.find(p => p.id === productId);
+                if (product) {
+                    StorageManager.addToCart({ ...product, quantity: 1 });
+                    this.updateCartBadge();
+                    showToast(`${product.name} added to cart!`, 'success');
+                }
+            }
+
+            async handleSearch() {
+                const searchInput = document.getElementById('searchInput');
+                if (searchInput && searchInput.value.trim()) {
+                    window.location.href = `../products/products.html?search=${encodeURIComponent(searchInput.value.trim())}`;
+                }
+            }
+
+            updateCartBadge() {
+                const cart = StorageManager.getCart();
+                const badge = document.getElementById('cartBadge');
+
+                if (badge && cart.length > 0) {
+                    badge.textContent = cart.length.toString();
+                    badge.style.display = 'flex';
+                } else if (badge) {
+                    badge.style.display = 'none';
+                }
+            }
+        }
+
+        window.wishlistPage = new WishlistPage();
+    </script>
+</body>
+
+</html>

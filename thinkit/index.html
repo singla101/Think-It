@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thinkit - Quick Commerce</title>
+    <link rel="stylesheet" href="./styles/global.css">
+    <link rel="stylesheet" href="./styles/header.css">
+    <link rel="stylesheet" href="./styles/footer.css">
+    <link rel="stylesheet" href="./pages/home/home.css">
+</head>
+
+<body>
+    <header>
+        <div class="header-top">
+            <div class="container flex-between">
+                <span>Delivering groceries in 10-15 minutes</span>
+                <span>📍 Your Location</span>
+            </div>
+        </div>
+
+        <div class="header-main">
+            <div class="container">
+                <div class="header-content">
+                    <a href="index.html" class="logo">🛒 Thinkit</a>
+                    <div class="search-bar">
+                        <input type="text" id="searchInput" placeholder="Search for products...">
+                        <button id="searchBtn">Search</button>
+                    </div>
+                    <div class="header-actions">
+                        <div class="header-action" id="cartBtn">
+                            <span class="action-icon">🛒</span>
+                            <span class="action-label">Cart</span>
+                            <span class="badge" id="cartBadge" style="display: none;">0</span>
+                        </div>
+                        <div class="header-action" id="profileBtn">
+                            <span class="action-icon">👤</span>
+                            <span class="action-label">Profile</span>
+                        </div>
+                        <div class="header-action" id="loginBtn">
+                            <span class="action-icon">🔐</span>
+                            <span class="action-label">Login</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <nav>
+            <div class="container">
+                <ul class="nav-links" id="navLinks">
+                    <li><a href="index.html" class="active">Home</a></li>
+                    <li><a href="pages/products/products.html">All Products</a></li>
+                    <li><a href="#" onclick="filterByCategory('vegetables')">Vegetables</a></li>
+                    <li><a href="#" onclick="filterByCategory('dairy')">Dairy</a></li>
+                    <li><a href="#" onclick="filterByCategory('bakery')">Bakery</a></li>
+                    <li><a href="#" onclick="filterByCategory('fruits')">Fruits</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Hero Section with Gradient -->
+        <section class="hero">
+            <div class="container">
+                <div class="hero-content">
+                    <h1>Fresh Groceries at Your Doorstep</h1>
+                    <p>Get fresh groceries delivered in just 10-15 minutes</p>
+                    <button class="btn-primary" onclick="window.location.href='pages/products/products.html'">
+                        Start Shopping
+                    </button>
+                </div>
+                <div class="hero-image">
+                    <span style="font-size: 5rem;">🎁</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Categories Section -->
+        <section class="categories">
+            <div class="container">
+                <h2>Shop by Category</h2>
+                <div class="category-grid" id="categoryGrid">
+                    <!-- Categories will be loaded here -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Promo Codes Section -->
+        <section class="promos">
+            <div class="container">
+                <h2>Special Offers</h2>
+                <div class="promo-grid">
+                    <div class="promo-card">
+                        <h3>🎉 Welcome Offer</h3>
+                        <p>Get 30% off on your first order</p>
+                        <div class="promo-code">WELCOME30</div>
+                    </div>
+                    <div class="promo-card">
+                        <h3>💰 Save More</h3>
+                        <p>Get 10% off on orders above ₹500</p>
+                        <div class="promo-code">SAVE10</div>
+                    </div>
+                    <div class="promo-card">
+                        <h3>🚚 Free Delivery</h3>
+                        <p>Free delivery on orders above ₹499</p>
+                        <div class="promo-code">FREE</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Featured Products Section -->
+        <section class="featured-products">
+            <div class="container">
+                <h2>Featured Products</h2>
+                <div class="products-grid" id="productsGrid">
+                    <!-- Products will be loaded here -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Why Choose Us Section -->
+        <section class="why-us">
+            <div class="container">
+                <h2>Why Choose Thinkit?</h2>
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon">⚡</div>
+                        <h3>Super Fast</h3>
+                        <p>Delivery in just 10-15 minutes</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">🥗</div>
+                        <h3>Fresh Quality</h3>
+                        <p>Real-time quality checks & fresh produce</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">💳</div>
+                        <h3>Easy Payment</h3>
+                        <p>Multiple payment options available</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">🛡️</div>
+                        <h3>Safe & Secure</h3>
+                        <p>Secure transactions & data protection</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>About Thinkit</h3>
+                    <ul>
+                        <li><a href="#">About Us</a></li>
+                        <li><a href="#">Careers</a></li>
+                        <li><a href="#">Blog</a></li>
+                        <li><a href="#">Press</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Shop</h3>
+                    <ul>
+                        <li><a href="#">All Products</a></li>
+                        <li><a href="#">Vegetables</a></li>
+                        <li><a href="#">Dairy</a></li>
+                        <li><a href="#">Bakery</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Help & Support</h3>
+                    <ul>
+                        <li><a href="#">Contact Us</a></li>
+                        <li><a href="#">FAQ</a></li>
+                        <li><a href="#">Return Policy</a></li>
+                        <li><a href="#">Terms & Conditions</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Download App</h3>
+                    <ul>
+                        <li><a href="#">iOS</a></li>
+                        <li><a href="#">Android</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2026 Thinkit. All rights reserved.</p>
+                <div class="social-links">
+                    <a href="#">📘</a>
+                    <a href="#">𝕏</a>
+                    <a href="#">📷</a>
+                    <a href="#">▶️</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Login Modal -->
+    <div id="loginModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <div class="login-container">
+                <h2>Welcome to Thinkit</h2>
+                <form id="loginForm">
+                    <div class="form-group">
+                        <label for="loginEmail">Email or Phone</label>
+                        <input type="text" id="loginEmail" placeholder="Enter your email or phone" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="loginPassword">Password</label>
+                        <input type="password" id="loginPassword" placeholder="Enter your password" required>
+                    </div>
+                    <button type="submit" class="btn-primary" style="width: 100%;">Login</button>
+                </form>
+                <div class="login-footer">
+                    <p>Don't have an account? <a href="#" onclick="switchToSignup()">Sign up</a></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Signup Modal -->
+    <div id="signupModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeSignup()">&times;</span>
+            <div class="signup-container">
+                <h2>Create Account</h2>
+                <form id="signupForm">
+                    <div class="form-group">
+                        <label for="signupName">Full Name</label>
+                        <input type="text" id="signupName" placeholder="Enter your full name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="signupEmail">Email</label>
+                        <input type="email" id="signupEmail" placeholder="Enter your email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="signupPhone">Phone Number</label>
+                        <input type="tel" id="signupPhone" placeholder="Enter your phone number" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="signupPassword">Password</label>
+                        <input type="password" id="signupPassword" placeholder="Create a password" required>
+                    </div>
+                    <button type="submit" class="btn-primary" style="width: 100%;">Sign Up</button>
+                </form>
+                <div class="login-footer">
+                    <p>Already have an account? <a href="#" onclick="switchToLogin()">Login</a></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/main.js"></script>
+    <script type="module">
+        import { ApiService } from './js/utils/api.js';
+        import { StorageManager } from './js/utils/storage.js';
+
+        // Home page initialization
+        class HomePage {
+            constructor() {
+                this.products = [];
+                this.init();
+            }
+
+            async init() {
+                this.setupEventListeners();
+                await this.loadCategories();
+                await this.loadProducts();
+                this.updateCartBadge();
+            }
+
+            setupEventListeners() {
+                const searchBtn = document.getElementById('searchBtn');
+                const searchInput = document.getElementById('searchInput');
+
+                if (searchBtn) {
+                    searchBtn.addEventListener('click', () => this.handleSearch());
+                }
+
+                if (searchInput) {
+                    searchInput.addEventListener('keypress', (e) => {
+                        if (e.key === 'Enter') {
+                            this.handleSearch();
+                        }
+                    });
+                }
+
+                const cartBtn = document.getElementById('cartBtn');
+                if (cartBtn) {
+                    cartBtn.addEventListener('click', () => {
+                        window.location.href = 'pages/cart/cart.html';
+                    });
+                }
+
+                const profileBtn = document.getElementById('profileBtn');
+                if (profileBtn) {
+                    profileBtn.addEventListener('click', () => {
+                        window.location.href = 'pages/profile/profile.html';
+                    });
+                }
+            }
+
+            async loadCategories() {
+                try {
+                    const categories = await ApiService.getCategories();
+                    const categoryGrid = document.getElementById('categoryGrid');
+
+                    if (categoryGrid) {
+                        categoryGrid.innerHTML = categories.map(category => `
+                            <div class="category-card" onclick="window.location.href='pages/products/products.html?category=${category}'">
+                                <div class="category-icon">${this.getCategoryEmoji(category)}</div>
+                                <h3>${this.capitalizeCategory(category)}</h3>
+                            </div>
+                        `).join('');
+                    }
+                } catch (error) {
+                    console.error('Error loading categories:', error);
+                }
+            }
+
+            async loadProducts() {
+                try {
+                    this.products = await ApiService.getProducts();
+                    this.renderProducts(this.products.slice(0, 8));
+                } catch (error) {
+                    console.error('Error loading products:', error);
+                }
+            }
+
+            renderProducts(products) {
+                const productsGrid = document.getElementById('productsGrid');
+
+                if (productsGrid) {
+                    if (products.length === 0) {
+                        productsGrid.innerHTML = '<p>No products found</p>';
+                        return;
+                    }
+
+                    productsGrid.innerHTML = products.map(product => `
+                        <div class="product-card">
+                            <div class="product-image">${product.image}</div>
+                            <div class="product-info">
+                                <h3 class="product-name">${product.name}</h3>
+                                <span class="product-category">${this.capitalizeCategory(product.category)}</span>
+                                <div class="product-rating">
+                                    <span class="rating-stars">⭐</span>
+                                    <span>${product.rating} (${product.reviews})</span>
+                                </div>
+                                <div class="product-price">
+                                    <span class="price-current">₹${product.price}</span>
+                                    ${product.originalPrice ? `<span class="price-original">₹${product.originalPrice}</span>` : ''}
+                                </div>
+                                <div class="product-actions">
+                                    <button class="btn-add-cart" onclick="window.homePage.addToCart('${product.id}')">Add to Cart</button>
+                                    <button class="btn-quick-view" onclick="window.location.href='pages/product-detail/product-detail.html?id=${product.id}'">View</button>
+                                </div>
+                            </div>
+                        </div>
+                    `).join('');
+                }
+            }
+
+            async addToCart(productId) {
+                const product = this.products.find(p => p.id === productId);
+
+                if (product) {
+                    StorageManager.addToCart({ ...product, quantity: 1 });
+                    this.updateCartBadge();
+                    alert(`${product.name} added to cart!`);
+                }
+            }
+
+            async handleSearch() {
+                const searchInput = document.getElementById('searchInput');
+
+                if (searchInput && searchInput.value.trim()) {
+                    const query = searchInput.value.trim();
+                    const results = await ApiService.searchProducts(query);
+                    this.renderProducts(results);
+
+                    const featuredTitle = document.querySelector('.featured-products h2');
+                    if (featuredTitle) {
+                        featuredTitle.textContent = `Search Results for "${query}"`;
+                    }
+                }
+            }
+
+            updateCartBadge() {
+                const cart = StorageManager.getCart();
+                const badge = document.getElementById('cartBadge');
+
+                if (badge && cart.length > 0) {
+                    badge.textContent = cart.length.toString();
+                    badge.style.display = 'flex';
+                } else if (badge) {
+                    badge.style.display = 'none';
+                }
+            }
+
+            getCategoryEmoji(category) {
+                const emojis = {
+                    'vegetables': '🥬',
+                    'dairy': '🥛',
+                    'bakery': '🍞',
+                    'fruits': '🍎',
+                    'beverages': '🧃',
+                    'snacks': '🍪',
+                    'frozen': '❄️',
+                    'pantry': '🥫'
+                };
+                return emojis[category] || '🛒';
+            }
+
+            capitalizeCategory(category) {
+                return category.charAt(0).toUpperCase() + category.slice(1);
+            }
+        }
+
+        window.homePage = new HomePage();
+    </script>
+    <script>
+        function filterByCategory(category) {
+            window.location.href = `pages/products/products.html?category=${category}`;
+        }
+
+        // Login/Signup Modal Functions
+        const loginModal = document.getElementById('loginModal');
+        const signupModal = document.getElementById('signupModal');
+        const loginBtn = document.getElementById('loginBtn');
+        const closeButtons = document.querySelectorAll('.close');
+
+        loginBtn.addEventListener('click', () => {
+            loginModal.style.display = 'block';
+        });
+
+        closeButtons.forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                e.target.closest('.modal').style.display = 'none';
+            });
+        });
+
+        window.addEventListener('click', (e) => {
+            if (e.target === loginModal) loginModal.style.display = 'none';
+            if (e.target === signupModal) signupModal.style.display = 'none';
+        });
+
+        function switchToSignup() {
+            loginModal.style.display = 'none';
+            signupModal.style.display = 'block';
+        }
+
+        function switchToLogin() {
+            signupModal.style.display = 'none';
+            loginModal.style.display = 'block';
+        }
+
+        function closeSignup() {
+            signupModal.style.display = 'none';
+        }
+
+        // Handle Login
+        document.getElementById('loginForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const email = document.getElementById('loginEmail').value;
+            const password = document.getElementById('loginPassword').value;
+
+            if (email && password) {
+                localStorage.setItem('thinkit_user_logged_in', 'true');
+                localStorage.setItem('thinkit_user_email', email);
+                alert('Login successful!');
+                loginModal.style.display = 'none';
+                location.reload();
+            }
+        });
+
+        // Handle Signup
+        document.getElementById('signupForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const name = document.getElementById('signupName').value;
+            const email = document.getElementById('signupEmail').value;
+            const phone = document.getElementById('signupPhone').value;
+            const password = document.getElementById('signupPassword').value;
+
+            if (name && email && phone && password) {
+                localStorage.setItem('thinkit_user', JSON.stringify({
+                    name, email, phone
+                }));
+                localStorage.setItem('thinkit_user_logged_in', 'true');
+                alert('Account created successfully!');
+                signupModal.style.display = 'none';
+                location.reload();
+            }
+        });
+    </script>
+</body>
+
+</html>

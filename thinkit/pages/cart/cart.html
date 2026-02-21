@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shopping Cart - Thinkit</title>
+    <link rel="stylesheet" href="../../styles/global.css">
+    <link rel="stylesheet" href="../../styles/header.css">
+    <link rel="stylesheet" href="../../styles/footer.css">
+    <link rel="stylesheet" href="./cart.css">
+</head>
+
+<body>
+    <header>
+        <div class="header-top">
+            <div class="container flex-between">
+                <span>Delivering groceries in 10-15 minutes</span>
+                <span>📍 Your Location</span>
+            </div>
+        </div>
+
+        <div class="header-main">
+            <div class="container">
+                <div class="header-content">
+                    <a href="../../index.html" class="logo">🛒 Thinkit</a>
+                    <div class="search-bar">
+                        <input type="text" id="searchInput" placeholder="Search for products...">
+                        <button id="searchBtn">Search</button>
+                    </div>
+                    <div class="header-actions">
+                        <div class="header-action" id="cartBtn">
+                            <span class="action-icon">🛒</span>
+                            <span class="action-label">Cart</span>
+                            <span class="badge" id="cartBadge" style="display: none;">0</span>
+                        </div>
+                        <div class="header-action" id="profileBtn">
+                            <span class="action-icon">👤</span>
+                            <span class="action-label">Profile</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <nav>
+            <div class="container">
+                <ul class="nav-links">
+                    <li><a href="../../index.html">Home</a></li>
+                    <li><a href="../products/products.html">All Products</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section class="cart-section">
+            <div class="container">
+                <h1>Shopping Cart</h1>
+
+                <div class="cart-container">
+                    <div class="cart-items-section">
+                        <div id="cartItems" class="cart-items">
+                            <!-- Cart items will be loaded here -->
+                        </div>
+
+                        <div id="emptyCart" class="empty-cart" style="display: none;">
+                            <div class="empty-state">
+                                <p class="empty-icon">🛒</p>
+                                <h2>Your cart is empty</h2>
+                                <p>Start shopping to add items to your cart</p>
+                                <a href="../../index.html" class="btn-primary">Continue Shopping</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <aside class="cart-summary">
+                        <div class="summary-card">
+                            <h2>Order Summary</h2>
+
+                            <div class="summary-item">
+                                <span>Subtotal</span>
+                                <span id="subtotal">₹0</span>
+                            </div>
+
+                            <div class="summary-item">
+                                <span>Discount</span>
+                                <span id="discount">-₹0</span>
+                            </div>
+
+                            <div class="summary-item">
+                                <span>Delivery Charge</span>
+                                <span id="deliveryCharge">Free</span>
+                            </div>
+
+                            <div class="summary-divider"></div>
+
+                            <div class="summary-item total">
+                                <span>Total Amount</span>
+                                <span id="totalAmount">₹0</span>
+                            </div>
+
+                            <div class="promo-code-section">
+                                <input type="text" id="promoCode" placeholder="Enter promo code">
+                                <button onclick="cart.applyPromo()">Apply</button>
+                            </div>
+
+                            <button class="btn-checkout" onclick="cart.proceedToCheckout()" id="checkoutBtn">
+                                Proceed to Checkout
+                            </button>
+
+                            <div class="benefits">
+                                <h3>Benefits</h3>
+                                <ul>
+                                    <li>✓ Free delivery on orders above ₹499</li>
+                                    <li>✓ 30-day easy returns</li>
+                                    <li>✓ Fresh guarantee</li>
+                                    <li>✓ Secure checkout</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </aside>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>About Thinkit</h3>
+                    <ul>
+                        <li><a href="#">About Us</a></li>
+                        <li><a href="#">Careers</a></li>
+                        <li><a href="#">Blog</a></li>
+                        <li><a href="#">Press</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Shop</h3>
+                    <ul>
+                        <li><a href="#">All Products</a></li>
+                        <li><a href="#">Vegetables</a></li>
+                        <li><a href="#">Dairy</a></li>
+                        <li><a href="#">Bakery</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Help & Support</h3>
+                    <ul>
+                        <li><a href="#">Contact Us</a></li>
+                        <li><a href="#">FAQ</a></li>
+                        <li><a href="#">Return Policy</a></li>
+                        <li><a href="#">Terms & Conditions</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Download App</h3>
+                    <ul>
+                        <li><a href="#">iOS</a></li>
+                        <li><a href="#">Android</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2026 Thinkit. All rights reserved.</p>
+                <div class="social-links">
+                    <a href="#">📘</a>
+                    <a href="#">𝕏</a>
+                    <a href="#">📷</a>
+                    <a href="#">▶️</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../../js/main.js"></script>
+    <script type="module">
+        import { StorageManager } from '../../js/utils/storage.js';
+
+        class CartPage {
+            constructor() {
+                this.cart = [];
+                this.promoApplied = false;
+                this.init();
+            }
+
+            async init() {
+                this.setupEventListeners();
+                this.loadCart();
+                this.updateCartBadge();
+            }
+
+            setupEventListeners() {
+                const searchBtn = document.getElementById('searchBtn');
+                const searchInput = document.getElementById('searchInput');
+                const profileBtn = document.getElementById('profileBtn');
+                const checkoutBtn = document.getElementById('checkoutBtn');
+
+                if (searchBtn) {
+                    searchBtn.addEventListener('click', () => this.handleSearch());
+                }
+
+                if (searchInput) {
+                    searchInput.addEventListener('keypress', (e) => {
+                        if (e.key === 'Enter') {
+                            this.handleSearch();
+                        }
+                    });
+                }
+
+                if (checkoutBtn) {
+                    checkoutBtn.addEventListener('click', () => {
+                        if (this.cart.length > 0) {
+                            // Save cart to localStorage before checkout
+                            StorageManager.setCart(this.cart);
+                            window.location.href = '../checkout/checkout.html';
+                        } else {
+                            showToast('Cart is empty!', 'error');
+                        }
+                    });
+                }
+
+                if (profileBtn) {
+                    profileBtn.addEventListener('click', () => {
+                        window.location.href = '../profile/profile.html';
+                    });
+                }
+            }
+
+            loadCart() {
+                this.cart = StorageManager.getCart();
+                this.renderCart();
+            }
+
+            renderCart() {
+                const cartItems = document.getElementById('cartItems');
+                const emptyCart = document.getElementById('emptyCart');
+
+                if (this.cart.length === 0) {
+                    if (cartItems) cartItems.style.display = 'none';
+                    if (emptyCart) emptyCart.style.display = 'block';
+                    this.updateOrderSummary(0, 0, 0, 0);
+                } else {
+                    if (emptyCart) emptyCart.style.display = 'none';
+                    if (cartItems) {
+                        cartItems.style.display = 'block';
+                        cartItems.innerHTML = this.cart.map(item => `
+                            <div class="cart-item">
+                                <div class="item-image">${item.image || '📦'}</div>
+                                <div class="item-details">
+                                    <h4>${item.name}</h4>
+                                    <p class="item-category">${item.category || 'Product'}</p>
+                                    <p class="item-price">₹${item.price}</p>
+                                </div>
+                                <div class="item-quantity">
+                                    <button onclick="window.cart.updateQuantity('${item.id}', ${item.quantity - 1})">−</button>
+                                    <input type="number" value="${item.quantity}" readonly style="width:40px; text-align:center;">
+                                    <button onclick="window.cart.updateQuantity('${item.id}', ${item.quantity + 1})">+</button>
+                                </div>
+                                <div class="item-total">₹${(item.price * item.quantity).toFixed(2)}</div>
+                                <button class="btn-remove" onclick="window.cart.removeItem('${item.id}')">✕</button>
+                            </div>
+                        `).join('');
+                    }
+                    this.calculateTotals();
+                }
+            }
+
+            calculateTotals() {
+                let subtotal = 0;
+                this.cart.forEach(item => {
+                    subtotal += item.price * item.quantity;
+                });
+
+                const discount = this.getDiscount();
+                const deliveryCharge = subtotal >= 499 ? 0 : 40;
+                const total = subtotal - discount + deliveryCharge;
+
+                this.updateOrderSummary(subtotal, discount, deliveryCharge, total);
+            }
+
+            getDiscount() {
+                const promoCode = document.getElementById('promoCode');
+                if (!promoCode || !this.promoApplied) return 0;
+
+                let subtotal = 0;
+                this.cart.forEach(item => {
+                    subtotal += item.price * item.quantity;
+                });
+
+                const code = promoCode.value.trim().toUpperCase();
+                if (code === 'WELCOME30') return subtotal * 0.30;
+                if (code === 'SAVE10') return subtotal * 0.10;
+                if (code === 'SAVE15') return subtotal * 0.15;
+                return 0;
+            }
+
+            updateOrderSummary(subtotal, discount, deliveryCharge, total) {
+                const subtotalEl = document.getElementById('subtotal');
+                const discountEl = document.getElementById('discount');
+                const deliveryEl = document.getElementById('deliveryCharge');
+                const totalEl = document.getElementById('totalAmount');
+
+                if (subtotalEl) subtotalEl.textContent = '₹' + subtotal.toFixed(2);
+                if (discountEl) discountEl.textContent = '−₹' + discount.toFixed(2);
+                if (deliveryEl) deliveryEl.textContent = deliveryCharge > 0 ? '₹' + deliveryCharge.toFixed(2) : 'Free';
+                if (totalEl) totalEl.textContent = '₹' + total.toFixed(2);
+            }
+
+            applyPromo() {
+                const promoCode = document.getElementById('promoCode');
+                if (!promoCode || !promoCode.value.trim()) {
+                    showToast('Please enter a promo code', 'error');
+                    return;
+                }
+
+                const code = promoCode.value.trim().toUpperCase();
+                if (code === 'WELCOME30' || code === 'SAVE10' || code === 'SAVE15') {
+                    this.promoApplied = true;
+                    this.calculateTotals();
+                    showToast(`Promo code "${code}" applied successfully! 🎉`, 'success');
+                } else {
+                    this.promoApplied = false;
+                    showToast('Invalid promo code', 'error');
+                }
+            }
+
+            updateQuantity(productId, quantity) {
+                if (quantity <= 0) {
+                    this.removeItem(productId);
+                } else {
+                    const item = this.cart.find(i => i.id === productId);
+                    if (item) {
+                        item.quantity = quantity;
+                        StorageManager.setCart(this.cart);
+                        this.loadCart();
+                    }
+                }
+            }
+
+            removeItem(productId) {
+                const item = this.cart.find(i => i.id === productId);
+                if (item) {
+                    showToast(`${item.name} removed from cart`, 'info');
+                }
+                StorageManager.removeFromCart(productId);
+                this.loadCart();
+                this.updateCartBadge();
+            }
+
+            async handleSearch() {
+                const searchInput = document.getElementById('searchInput');
+                if (searchInput && searchInput.value.trim()) {
+                    window.location.href = `../products/products.html?search=${encodeURIComponent(searchInput.value.trim())}`;
+                }
+            }
+
+            updateCartBadge() {
+                const badge = document.getElementById('cartBadge');
+                if (badge && this.cart.length > 0) {
+                    badge.textContent = this.cart.length.toString();
+                    badge.style.display = 'flex';
+                } else if (badge) {
+                    badge.style.display = 'none';
+                }
+            }
+        }
+
+        window.cart = new CartPage();
+    </script>
+</body>
+
+</html>

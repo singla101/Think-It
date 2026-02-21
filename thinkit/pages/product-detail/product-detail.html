@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Details - Thinkit</title>
+    <link rel="stylesheet" href="../../styles/global.css">
+    <link rel="stylesheet" href="../../styles/header.css">
+    <link rel="stylesheet" href="../../styles/footer.css">
+    <link rel="stylesheet" href="./product-detail.css">
+</head>
+
+<body>
+    <header>
+        <div class="header-top">
+            <div class="container flex-between">
+                <span>Delivering groceries in 10-15 minutes</span>
+                <span>📍 Your Location</span>
+            </div>
+        </div>
+
+        <div class="header-main">
+            <div class="container">
+                <div class="header-content">
+                    <a href="../../index.html" class="logo">🛒 Thinkit</a>
+                    <div class="search-bar">
+                        <input type="text" id="searchInput" placeholder="Search for products...">
+                        <button id="searchBtn">Search</button>
+                    </div>
+                    <div class="header-actions">
+                        <div class="header-action" id="wishlistBtn">
+                            <span class="action-icon">❤️</span>
+                            <span class="action-label">Wishlist</span>
+                            <span class="badge" id="wishlistBadge" style="display: none;">0</span>
+                        </div>
+                        <div class="header-action" id="cartBtn">
+                            <span class="action-icon">🛒</span>
+                            <span class="action-label">Cart</span>
+                            <span class="badge" id="cartBadge" style="display: none;">0</span>
+                        </div>
+                        <div class="header-action" id="profileBtn">
+                            <span class="action-icon">👤</span>
+                            <span class="action-label">Profile</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <nav>
+            <div class="container">
+                <ul class="nav-links">
+                    <li><a href="../../index.html">Home</a></li>
+                    <li><a href="../products/products.html">All Products</a></li>
+                    <li><a href="#" onclick="filterByCategory('vegetables')">Vegetables</a></li>
+                    <li><a href="#" onclick="filterByCategory('dairy')">Dairy</a></li>
+                    <li><a href="#" onclick="filterByCategory('bakery')">Bakery</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section class="product-detail-section">
+            <div class="container">
+                <a href="javascript:history.back()" class="breadcrumb">← Back to Products</a>
+
+                <div class="product-detail-container">
+                    <div class="product-detail-image">
+                        <div class="image-placeholder" id="imagePlaceholder">
+                            <!-- Product image will be loaded here -->
+                        </div>
+                    </div>
+
+                    <div class="product-detail-info">
+                        <h1 id="productName"></h1>
+                        <div class="product-meta">
+                            <span class="category" id="categoryBadge"></span>
+                            <span class="stock-status" id="stockStatus"></span>
+                        </div>
+
+                        <div class="product-rating-section">
+                            <div class="rating-display">
+                                <span class="stars">⭐</span>
+                                <span class="rating-value" id="ratingValue"></span>
+                                <span class="reviews-count" id="reviewsCount"></span>
+                            </div>
+                        </div>
+
+                        <div class="product-pricing">
+                            <div class="price-display">
+                                <span class="current-price" id="currentPrice"></span>
+                                <span class="original-price" id="originalPrice"></span>
+                                <span class="discount" id="discount"></span>
+                            </div>
+                        </div>
+
+                        <div class="product-description">
+                            <h3>About this Product</h3>
+                            <p id="description"></p>
+                            <ul id="features">
+                                <!-- Features will be loaded here -->
+                            </ul>
+                        </div>
+
+                        <div class="delivery-info">
+                            <h3>Delivery Info</h3>
+                            <p>📦 <span id="deliveryTime"></span></p>
+                            <p>✅ Fresh guarantee</p>
+                            <p>🔄 30-day easy returns</p>
+                        </div>
+
+                        <div class="product-actions-detail">
+                            <div class="quantity-selector">
+                                <button id="decreaseQty" onclick="productDetail.decreaseQuantity()">−</button>
+                                <input type="number" id="quantity" value="1" min="1" readonly>
+                                <button id="increaseQty" onclick="productDetail.increaseQuantity()">+</button>
+                            </div>
+                            <button class="btn-add-cart-detail" id="addToCartBtn" onclick="productDetail.addToCart()">
+                                Add to Cart
+                            </button>
+                            <button class="btn-wishlist" id="wishlistBtn" onclick="productDetail.addToWishlist()">
+                                ❤️ Wishlist
+                            </button>
+                        </div>
+
+                        <div class="safety-info">
+                            <h3>Safety & Hygiene</h3>
+                            <p>✓ Freshly sourced and inspected</p>
+                            <p>✓ Stored in optimal conditions</p>
+                            <p>✓ Quality packaging for safe delivery</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="related-products">
+                    <h2>Related Products</h2>
+                    <div class="related-grid" id="relatedGrid">
+                        <!-- Related products will be loaded here -->
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>About Thinkit</h3>
+                    <ul>
+                        <li><a href="#">About Us</a></li>
+                        <li><a href="#">Careers</a></li>
+                        <li><a href="#">Blog</a></li>
+                        <li><a href="#">Press</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Shop</h3>
+                    <ul>
+                        <li><a href="#">All Products</a></li>
+                        <li><a href="#">Vegetables</a></li>
+                        <li><a href="#">Dairy</a></li>
+                        <li><a href="#">Bakery</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Help & Support</h3>
+                    <ul>
+                        <li><a href="#">Contact Us</a></li>
+                        <li><a href="#">FAQ</a></li>
+                        <li><a href="#">Return Policy</a></li>
+                        <li><a href="#">Terms & Conditions</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Download App</h3>
+                    <ul>
+                        <li><a href="#">iOS</a></li>
+                        <li><a href="#">Android</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2026 Thinkit. All rights reserved.</p>
+                <div class="social-links">
+                    <a href="#">📘</a>
+                    <a href="#">𝕏</a>
+                    <a href="#">📷</a>
+                    <a href="#">▶️</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../../js/main.js"></script>
+    <script type="module">
+        import { ApiService } from '../../js/utils/api.js';
+        import { StorageManager } from '../../js/utils/storage.js';
+
+        class ProductDetailPage {
+            constructor() {
+                this.product = null;
+                this.relatedProducts = [];
+                this.init();
+            }
+
+            async init() {
+                this.setupEventListeners();
+                await this.loadProduct();
+                await this.loadRelatedProducts();
+                this.updateCartBadge();
+                this.updateWishlistBadge();
+            }
+
+            setupEventListeners() {
+                const searchBtn = document.getElementById('searchBtn');
+                const searchInput = document.getElementById('searchInput');
+                const addToCartBtn = document.getElementById('addToCartBtn');
+                const quantityInput = document.getElementById('quantity');
+                const wishlistBtn = document.getElementById('wishlistBtn');
+                const cartBtn = document.getElementById('cartBtn');
+                const profileBtn = document.getElementById('profileBtn');
+
+                if (searchBtn) {
+                    searchBtn.addEventListener('click', () => this.handleSearch());
+                }
+
+                if (searchInput) {
+                    searchInput.addEventListener('keypress', (e) => {
+                        if (e.key === 'Enter') {
+                            this.handleSearch();
+                        }
+                    });
+                }
+
+                if (addToCartBtn) {
+                    addToCartBtn.addEventListener('click', () => this.addToCart());
+                }
+
+                if (quantityInput) {
+                    const btnDecrement = document.getElementById('decrementBtn');
+                    const btnIncrement = document.getElementById('incrementBtn');
+
+                    if (btnDecrement) {
+                        btnDecrement.addEventListener('click', () => {
+                            if (parseInt(quantityInput.value) > 1) {
+                                quantityInput.value = (parseInt(quantityInput.value) - 1).toString();
+                            }
+                        });
+                    }
+
+                    if (btnIncrement) {
+                        btnIncrement.addEventListener('click', () => {
+                            quantityInput.value = (parseInt(quantityInput.value) + 1).toString();
+                        });
+                    }
+                }
+
+                if (wishlistBtn) {
+                    wishlistBtn.addEventListener('click', () => {
+                        if (this.product) {
+                            this.toggleWishlist();
+                        }
+                    });
+                }
+
+                if (cartBtn) {
+                    cartBtn.addEventListener('click', () => {
+                        window.location.href = '../cart/cart.html';
+                    });
+                }
+
+                if (profileBtn) {
+                    profileBtn.addEventListener('click', () => {
+                        window.location.href = '../profile/profile.html';
+                    });
+                }
+            }
+
+            async loadProduct() {
+                const params = new URLSearchParams(window.location.search);
+                const id = params.get('id');
+
+                if (id) {
+                    this.product = await ApiService.getProductById(id);
+                    if (this.product) {
+                        this.renderProductDetail();
+                    }
+                }
+            }
+
+            renderProductDetail() {
+                const productDetail = document.getElementById('productDetail');
+                const isInWishlist = StorageManager.isInWishlist(this.product.id);
+
+                if (productDetail && this.product) {
+                    productDetail.innerHTML = `
+                        <div class="detail-image">${this.product.image}</div>
+                        <div class="detail-info">
+                            <h1>${this.product.name}</h1>
+                            <p class="category">${this.capitalizeCategory(this.product.category)}</p>
+                            <div class="rating">
+                                <span>⭐ ${this.product.rating}</span>
+                                <span>(${this.product.reviews} reviews)</span>
+                            </div>
+                            <div class="price">
+                                <span class="current">₹${this.product.price}</span>
+                                ${this.product.originalPrice ? `<span class="original">₹${this.product.originalPrice}</span>` : ''}
+                            </div>
+                            <p class="description">${this.product.description || 'No description available'}</p>
+                            <div class="availability">
+                                <span>${this.product.inStock ? '✓ In Stock' : '✗ Out of Stock'}</span>
+                                <span>${this.product.deliveryTime}</span>
+                            </div>
+                            <div class="wishlist-toggle" style="margin: 15px 0; cursor: pointer;" onclick="window.productDetailPage.toggleWishlist()">
+                                <span style="font-size: 24px; margin-right: 8px;">${isInWishlist ? '❤️' : '🤍'}</span>
+                                <span>${isInWishlist ? 'Remove from Wishlist' : 'Add to Wishlist'}</span>
+                            </div>
+                            <div class="quantity-selector">
+                                <button id="decrementBtn">-</button>
+                                <input type="number" id="quantity" value="1" min="1" readonly>
+                                <button id="incrementBtn">+</button>
+                            </div>
+                            <button id="addToCartBtn" class="btn-primary">Add to Cart</button>
+                        </div>
+                    `;
+                    this.setupEventListeners();
+                }
+            }
+
+            toggleWishlist() {
+                if (!this.product) return;
+
+                if (StorageManager.isInWishlist(this.product.id)) {
+                    StorageManager.removeFromWishlist(this.product.id);
+                    showToast(`${this.product.name} removed from wishlist`, 'info');
+                } else {
+                    StorageManager.addToWishlist(this.product);
+                    showToast(`${this.product.name} added to wishlist!`, 'success');
+                }
+
+                this.updateWishlistBadge();
+                this.renderProductDetail();
+            }
+
+            async loadRelatedProducts() {
+                if (this.product) {
+                    const allProducts = await ApiService.getProducts(this.product.category);
+                    this.relatedProducts = allProducts.filter(p => p.id !== this.product.id).slice(0, 4);
+                    this.renderRelatedProducts();
+                }
+            }
+
+            renderRelatedProducts() {
+                const relatedGrid = document.getElementById('relatedProductsGrid');
+
+                if (relatedGrid && this.relatedProducts.length > 0) {
+                    relatedGrid.innerHTML = this.relatedProducts.map(product => {
+                        const isInWishlist = StorageManager.isInWishlist(product.id);
+                        return `
+                            <div class="product-card">
+                                <div class="product-image">${product.image}</div>
+                                <div class="product-wishlist" onclick="window.productDetailPage.addToWishlist('${product.id}')" style="cursor:pointer; position: absolute; top: 10px; right: 10px; font-size: 20px;">
+                                    ${isInWishlist ? '❤️' : '🤍'}
+                                </div>
+                                <div class="product-info">
+                                    <h3>${product.name}</h3>
+                                    <div class="product-price">
+                                        <span class="price-current">₹${product.price}</span>
+                                    </div>
+                                    <button onclick="window.location.href='product-detail.html?id=${product.id}'">View</button>
+                                </div>
+                            </div>
+                        `;
+                    }).join('');
+                }
+            }
+
+            addToWishlist(productId) {
+                const product = this.relatedProducts.find(p => p.id === productId);
+                if (!product) return;
+
+                if (StorageManager.isInWishlist(productId)) {
+                    StorageManager.removeFromWishlist(productId);
+                    showToast(`${product.name} removed from wishlist`, 'info');
+                } else {
+                    StorageManager.addToWishlist(product);
+                    showToast(`${product.name} added to wishlist!`, 'success');
+                }
+
+                this.updateWishlistBadge();
+                this.renderRelatedProducts();
+            }
+
+            addToCart() {
+                if (this.product) {
+                    const quantity = parseInt((document.getElementById('quantity')).value);
+                    StorageManager.addToCart({ ...this.product, quantity });
+                    this.updateCartBadge();
+                    
+                    // Visual feedback
+                    const btn = document.getElementById('addToCartBtn');
+                    if (btn) {
+                        const originalText = btn.textContent;
+                        btn.textContent = `✓ ${quantity} added to cart`;
+                        btn.style.background = '#12b981';
+                        setTimeout(() => {
+                            btn.textContent = originalText;
+                            btn.style.background = '';
+                        }, 1500);
+                    }
+                    
+                    showToast(`${quantity} x ${this.product.name} added to cart!`, 'success');
+                }
+            }
+
+            async handleSearch() {
+                const searchInput = document.getElementById('searchInput');
+                if (searchInput && searchInput.value.trim()) {
+                    window.location.href = `../products/products.html?search=${encodeURIComponent(searchInput.value.trim())}`;
+                }
+            }
+
+            updateCartBadge() {
+                const cart = StorageManager.getCart();
+                const badge = document.getElementById('cartBadge');
+
+                if (badge && cart.length > 0) {
+                    badge.textContent = cart.length.toString();
+                    badge.style.display = 'flex';
+                } else if (badge) {
+                    badge.style.display = 'none';
+                }
+            }
+
+            updateWishlistBadge() {
+                const wishlist = StorageManager.getWishlist();
+                const badge = document.getElementById('wishlistBadge');
+
+                if (badge && wishlist.length > 0) {
+                    badge.textContent = wishlist.length.toString();
+                    badge.style.display = 'flex';
+                } else if (badge) {
+                    badge.style.display = 'none';
+                }
+            }
+
+            capitalizeCategory(category) {
+                return category.charAt(0).toUpperCase() + category.slice(1);
+            }
+        }
+
+        window.productDetailPage = new ProductDetailPage();
+    </script>
+    <script>
+        function filterByCategory(category) {
+            window.location.href = `../products/products.html?category=${category}`;
+        }
+    </script>
+</body>
+
+</html>

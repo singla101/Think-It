@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>All Products - Thinkit</title>
+    <link rel="stylesheet" href="../../styles/global.css">
+    <link rel="stylesheet" href="../../styles/header.css">
+    <link rel="stylesheet" href="../../styles/footer.css">
+    <link rel="stylesheet" href="./products.css">
+</head>
+
+<body>
+    <header>
+        <div class="header-top">
+            <div class="container flex-between">
+                <span>Delivering groceries in 10-15 minutes</span>
+                <span>📍 Your Location</span>
+            </div>
+        </div>
+
+        <div class="header-main">
+            <div class="container">
+                <div class="header-content">
+                    <a href="../../index.html" class="logo">🛒 Thinkit</a>
+                    <div class="search-bar">
+                        <input type="text" id="searchInput" placeholder="Search for products...">
+                        <button id="searchBtn">Search</button>
+                    </div>
+                    <div class="header-actions">
+                        <div class="header-action" id="wishlistBtn">
+                            <span class="action-icon">❤️</span>
+                            <span class="action-label">Wishlist</span>
+                            <span class="badge" id="wishlistBadge" style="display: none;">0</span>
+                        </div>
+                        <div class="header-action" id="cartBtn">
+                            <span class="action-icon">🛒</span>
+                            <span class="action-label">Cart</span>
+                            <span class="badge" id="cartBadge" style="display: none;">0</span>
+                        </div>
+                        <div class="header-action" id="profileBtn">
+                            <span class="action-icon">👤</span>
+                            <span class="action-label">Profile</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <nav>
+            <div class="container">
+                <ul class="nav-links">
+                    <li><a href="../../index.html">Home</a></li>
+                    <li><a href="products.html" class="active">All Products</a></li>
+                    <li><a href="#" onclick="filterByCategory('vegetables')">Vegetables</a></li>
+                    <li><a href="#" onclick="filterByCategory('dairy')">Dairy</a></li>
+                    <li><a href="#" onclick="filterByCategory('bakery')">Bakery</a></li>
+                    <li><a href="#" onclick="filterByCategory('fruits')">Fruits</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section class="products-section">
+            <div class="container">
+                <div class="products-container">
+                    <aside class="sidebar">
+                        <div class="filter-group">
+                            <h3>Categories</h3>
+                            <div class="category-filters" id="categoryFilters">
+                                <!-- Categories will be loaded here -->
+                            </div>
+                        </div>
+
+                        <div class="filter-group">
+                            <h3>Price Range</h3>
+                            <div class="price-filter">
+                                <input type="range" id="priceRange" min="0" max="500" value="500" step="10">
+                                <p>Max Price: ₹<span id="priceValue">500</span></p>
+                            </div>
+                        </div>
+
+                        <div class="filter-group">
+                            <h3>Rating</h3>
+                            <div class="rating-filter">
+                                <label><input type="checkbox" value="4.5"> Above 4.5 ⭐</label>
+                                <label><input type="checkbox" value="4"> Above 4.0 ⭐</label>
+                                <label><input type="checkbox" value="3"> Above 3.0 ⭐</label>
+                            </div>
+                        </div>
+                    </aside>
+
+                    <div class="main-content">
+                        <div class="products-header">
+                            <h1 id="pageTitle">All Products</h1>
+                            <div class="sort-options">
+                                <select id="sortBy">
+                                    <option value="relevance">Sort by Relevance</option>
+                                    <option value="price-low">Price: Low to High</option>
+                                    <option value="price-high">Price: High to Low</option>
+                                    <option value="rating">Highest Rated</option>
+                                    <option value="newest">Newest</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="products-grid" id="productsGrid">
+                            <!-- Products will be loaded here -->
+                        </div>
+
+                        <div id="noProducts" class="no-products" style="display: none;">
+                            <p>No products found. Try adjusting your filters or search query.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>About Thinkit</h3>
+                    <ul>
+                        <li><a href="#">About Us</a></li>
+                        <li><a href="#">Careers</a></li>
+                        <li><a href="#">Blog</a></li>
+                        <li><a href="#">Press</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Shop</h3>
+                    <ul>
+                        <li><a href="#">All Products</a></li>
+                        <li><a href="#">Vegetables</a></li>
+                        <li><a href="#">Dairy</a></li>
+                        <li><a href="#">Bakery</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Help & Support</h3>
+                    <ul>
+                        <li><a href="#">Contact Us</a></li>
+                        <li><a href="#">FAQ</a></li>
+                        <li><a href="#">Return Policy</a></li>
+                        <li><a href="#">Terms & Conditions</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Download App</h3>
+                    <ul>
+                        <li><a href="#">iOS</a></li>
+                        <li><a href="#">Android</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2026 Thinkit. All rights reserved.</p>
+                <div class="social-links">
+                    <a href="#">📘</a>
+                    <a href="#">𝕏</a>
+                    <a href="#">📷</a>
+                    <a href="#">▶️</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../../js/main.js"></script>
+    <script type="module">
+        import { ApiService } from '../../js/utils/api.js';
+        import { StorageManager } from '../../js/utils/storage.js';
+
+        class ProductsPage {
+            constructor() {
+                this.products = [];
+                this.filteredProducts = [];
+                this.currentCategory = null;
+                this.init();
+            }
+
+            async init() {
+                await this.loadData();
+                this.setupEventListeners();
+                this.updateCartBadge();
+                this.updateWishlistBadge();
+            }
+
+            setupEventListeners() {
+                const searchBtn = document.getElementById('searchBtn');
+                const searchInput = document.getElementById('searchInput');
+                const sortBy = document.getElementById('sortBy');
+                const categoryFilters = document.querySelectorAll('#categoryFilters input');
+                const priceRange = document.getElementById('priceRange');
+                const wishlistBtn = document.getElementById('wishlistBtn');
+                const cartBtn = document.getElementById('cartBtn');
+                const profileBtn = document.getElementById('profileBtn');
+
+                if (searchBtn) {
+                    searchBtn.addEventListener('click', () => this.handleSearch());
+                }
+
+                if (searchInput) {
+                    searchInput.addEventListener('keypress', (e) => {
+                        if (e.key === 'Enter') {
+                            this.handleSearch();
+                        }
+                    });
+                }
+
+                if (sortBy) {
+                    sortBy.addEventListener('change', (e) => {
+                        this.handleSort(e.target.value);
+                    });
+                }
+
+                categoryFilters.forEach(checkbox => {
+                    checkbox.addEventListener('change', () => this.applyFilters());
+                });
+
+                if (priceRange) {
+                    priceRange.addEventListener('change', (e) => {
+                        const priceValue = document.getElementById('priceValue');
+                        if (priceValue) priceValue.textContent = e.target.value;
+                        this.applyFilters();
+                    });
+                }
+
+                if (wishlistBtn) {
+                    wishlistBtn.addEventListener('click', () => {
+                        window.location.href = '../wishlist/wishlist.html';
+                    });
+                }
+
+                if (cartBtn) {
+                    cartBtn.addEventListener('click', () => {
+                        window.location.href = '../cart/cart.html';
+                    });
+                }
+
+                if (profileBtn) {
+                    profileBtn.addEventListener('click', () => {
+                        window.location.href = '../profile/profile.html';
+                    });
+                }
+            }
+
+            async loadData() {
+                const params = new URLSearchParams(window.location.search);
+                const category = params.get('category');
+
+                if (category) {
+                    this.currentCategory = category;
+                    this.products = await ApiService.getProducts(category);
+                    const pageTitle = document.getElementById('pageTitle');
+                    if (pageTitle) {
+                        pageTitle.textContent = this.capitalizeCategory(category);
+                    }
+                } else {
+                    this.products = await ApiService.getProducts();
+                }
+
+                await this.loadCategories();
+                this.filteredProducts = [...this.products];
+                this.renderProducts();
+            }
+
+            async loadCategories() {
+                try {
+                    const categories = await ApiService.getCategories();
+                    const categoryFilters = document.getElementById('categoryFilters');
+
+                    if (categoryFilters) {
+                        categoryFilters.innerHTML = categories.map(cat => `
+                            <label>
+                                <input type="checkbox" value="${cat}" onchange="window.productsPage.applyFilters()">
+                                ${this.capitalizeCategory(cat)}
+                            </label>
+                        `).join('');
+                    }
+                } catch (error) {
+                    console.error('Error loading categories:', error);
+                }
+            }
+
+            applyFilters() {
+                const checkboxes = document.querySelectorAll('#categoryFilters input:checked');
+                const selectedCategories = Array.from(checkboxes).map(cb => cb.value);
+                const priceRange = document.getElementById('priceRange');
+                const maxPrice = priceRange ? parseInt(priceRange.value) : 500;
+
+                this.filteredProducts = this.products.filter(p => {
+                    const categoryMatch = selectedCategories.length === 0 || selectedCategories.includes(p.category);
+                    const priceMatch = p.price <= maxPrice;
+                    return categoryMatch && priceMatch;
+                });
+
+                this.renderProducts();
+            }
+
+            handleSort(sortType) {
+                const sorted = [...this.filteredProducts];
+                if (sortType === 'price-low') {
+                    sorted.sort((a, b) => a.price - b.price);
+                } else if (sortType === 'price-high') {
+                    sorted.sort((a, b) => b.price - a.price);
+                } else if (sortType === 'rating') {
+                    sorted.sort((a, b) => b.rating - a.rating);
+                }
+                this.filteredProducts = sorted;
+                this.renderProducts();
+            }
+
+            renderProducts() {
+                const productsGrid = document.getElementById('productsGrid');
+
+                if (productsGrid) {
+                    if (this.filteredProducts.length === 0) {
+                        productsGrid.innerHTML = '<p>No products found</p>';
+                        return;
+                    }
+
+                    productsGrid.innerHTML = this.filteredProducts.map(product => {
+                        const isInWishlist = StorageManager.isInWishlist(product.id);
+                        return `
+                            <div class="product-card">
+                                <div class="product-image">${product.image}</div>
+                                <div class="product-wishlist" onclick="event.stopPropagation(); window.productsPage.toggleWishlist('${product.id}')" style="cursor:pointer;">
+                                    ${isInWishlist ? '❤️' : '🤍'}
+                                </div>
+                                <div class="product-info">
+                                    <h3 class="product-name">${product.name}</h3>
+                                    <span class="product-category">${this.capitalizeCategory(product.category)}</span>
+                                    <div class="product-rating">
+                                        <span class="rating-stars">⭐</span>
+                                        <span>${product.rating} (${product.reviews})</span>
+                                    </div>
+                                    <div class="product-price">
+                                        <span class="price-current">₹${product.price}</span>
+                                        ${product.originalPrice ? `<span class="price-original">₹${product.originalPrice}</span>` : ''}
+                                    </div>
+                                    <div class="product-actions">
+                                        <button class="btn-add-cart" onclick="window.productsPage.addToCart('${product.id}')">Add to Cart</button>
+                                        <button class="btn-quick-view" onclick="window.location.href='../product-detail/product-detail.html?id=${product.id}'">View</button>
+                                    </div>
+                                </div>
+                            </div>
+                        `;
+                    }).join('');
+                }
+            }
+
+            async addToCart(productId) {
+                const product = this.products.find(p => p.id === productId);
+
+                if (product) {
+                    StorageManager.addToCart({ ...product, quantity: 1 });
+                    this.updateCartBadge();
+                    showToast(`${product.name} added to cart!`, 'success');
+
+                    // Visual feedback on button
+                    const button = event.target;
+                    const originalText = button.textContent;
+                    button.textContent = '✓ Added';
+                    button.style.background = '#12b981';
+                    setTimeout(() => {
+                        button.textContent = originalText;
+                        button.style.background = '';
+                    }, 1500);
+                }
+            }
+
+            toggleWishlist(productId) {
+                const product = this.products.find(p => p.id === productId);
+                if (!product) return;
+
+                if (StorageManager.isInWishlist(productId)) {
+                    StorageManager.removeFromWishlist(productId);
+                    showToast(`${product.name} removed from wishlist`, 'info');
+                } else {
+                    StorageManager.addToWishlist(product);
+                    showToast(`${product.name} added to wishlist!`, 'success');
+                }
+
+                this.updateWishlistBadge();
+                this.renderProducts();
+            }
+
+            async handleSearch() {
+                const searchInput = document.getElementById('searchInput');
+
+                if (searchInput && searchInput.value.trim()) {
+                    const query = searchInput.value.trim();
+                    this.filteredProducts = await ApiService.searchProducts(query);
+                    this.renderProducts();
+                }
+            }
+
+            updateCartBadge() {
+                const cart = StorageManager.getCart();
+                const badge = document.getElementById('cartBadge');
+
+                if (badge && cart.length > 0) {
+                    badge.textContent = cart.length.toString();
+                    badge.style.display = 'flex';
+                } else if (badge) {
+                    badge.style.display = 'none';
+                }
+            }
+
+            updateWishlistBadge() {
+                const wishlist = StorageManager.getWishlist();
+                const badge = document.getElementById('wishlistBadge');
+
+                if (badge && wishlist.length > 0) {
+                    badge.textContent = wishlist.length.toString();
+                    badge.style.display = 'flex';
+                } else if (badge) {
+                    badge.style.display = 'none';
+                }
+            }
+
+            capitalizeCategory(category) {
+                return category.charAt(0).toUpperCase() + category.slice(1);
+            }
+        }
+
+        window.productsPage = new ProductsPage();
+    </script>
+    <script>
+        function filterByCategory(category) {
+            window.location.href = `products.html?category=${category}`;
+        }
+    </script>
+</body>
+
+</html>

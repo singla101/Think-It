@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout - Thinkit</title>
+    <link rel="stylesheet" href="../../styles/global.css">
+    <link rel="stylesheet" href="../../styles/header.css">
+    <link rel="stylesheet" href="../../styles/footer.css">
+    <link rel="stylesheet" href="./checkout.css">
+</head>
+
+<body>
+    <header>
+        <div class="header-top">
+            <div class="container flex-between">
+                <span>Delivering groceries in 10-15 minutes</span>
+                <span>📍 Your Location</span>
+            </div>
+        </div>
+
+        <div class="header-main">
+            <div class="container">
+                <div class="header-content">
+                    <a href="../../index.html" class="logo">🛒 Thinkit</a>
+                    <div class="search-bar">
+                        <input type="text" id="searchInput" placeholder="Search for products...">
+                        <button id="searchBtn">Search</button>
+                    </div>
+                    <div class="header-actions">
+                        <div class="header-action" id="cartBtn">
+                            <span class="action-icon">🛒</span>
+                            <span class="action-label">Cart</span>
+                            <span class="badge" id="cartBadge" style="display: none;">0</span>
+                        </div>
+                        <div class="header-action" id="profileBtn">
+                            <span class="action-icon">👤</span>
+                            <span class="action-label">Profile</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="checkout-section">
+            <div class="container">
+                <h1>Checkout</h1>
+
+                <div class="checkout-container">
+                    <div class="checkout-forms">
+                        <div class="form-section">
+                            <h2>Delivery Address</h2>
+                            <form id="addressForm">
+                                <div class="form-group">
+                                    <label>Full Name</label>
+                                    <input type="text" id="fullName" required>
+                                </div>
+                                <div class="form-group">
+                                    <label>Phone Number</label>
+                                    <input type="tel" id="phone" required>
+                                </div>
+                                <div class="form-group">
+                                    <label>Email</label>
+                                    <input type="email" id="email" required>
+                                </div>
+                                <div class="form-group">
+                                    <label>House No. / Building Name</label>
+                                    <input type="text" id="address" required>
+                                </div>
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label>City</label>
+                                        <input type="text" id="city" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Postal Code</label>
+                                        <input type="text" id="postalCode" required>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+
+                        <div class="form-section">
+                            <h2>Payment Method</h2>
+                            <form id="paymentForm">
+                                <div class="payment-option">
+                                    <label>
+                                        <input type="radio" name="payment" value="cod" checked>
+                                        <span>Cash on Delivery</span>
+                                    </label>
+                                    <p>Pay when you receive your order</p>
+                                </div>
+                                <div class="payment-option">
+                                    <label>
+                                        <input type="radio" name="payment" value="card">
+                                        <span>Credit/Debit Card</span>
+                                    </label>
+                                    <p>Secure payment gateway</p>
+                                </div>
+                                <div class="payment-option">
+                                    <label>
+                                        <input type="radio" name="payment" value="wallet">
+                                        <span>Digital Wallet</span>
+                                    </label>
+                                    <p>UPI, Google Pay, PhonePe, Paytm</p>
+                                </div>
+                                <div class="payment-option">
+                                    <label>
+                                        <input type="radio" name="payment" value="netbanking">
+                                        <span>Net Banking</span>
+                                    </label>
+                                    <p>All major banks</p>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+
+                    <aside class="checkout-summary">
+                        <div class="summary-card">
+                            <h2>Order Summary</h2>
+
+                            <div class="summary-items" id="summaryItems">
+                                <!-- Items will be loaded here -->
+                            </div>
+
+                            <div class="summary-divider"></div>
+
+                            <div class="summary-item">
+                                <span>Subtotal</span>
+                                <span id="subtotal">₹0</span>
+                            </div>
+
+                            <div class="summary-item">
+                                <span>Delivery</span>
+                                <span id="deliveryCharge">Free</span>
+                            </div>
+
+                            <div class="summary-divider"></div>
+
+                            <div class="summary-item total">
+                                <span>Total Amount</span>
+                                <span id="totalAmount">₹0</span>
+                            </div>
+
+                            <button class="btn-place-order" id="placeOrderBtn" onclick="checkout.placeOrder()">
+                                Place Order
+                            </button>
+
+                            <div class="security-info">
+                                <p>🔒 Your order is completely secure</p>
+                            </div>
+                        </div>
+                    </aside>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>About Thinkit</h3>
+                    <ul>
+                        <li><a href="#">About Us</a></li>
+                        <li><a href="#">Careers</a></li>
+                        <li><a href="#">Blog</a></li>
+                        <li><a href="#">Press</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Shop</h3>
+                    <ul>
+                        <li><a href="#">All Products</a></li>
+                        <li><a href="#">Vegetables</a></li>
+                        <li><a href="#">Dairy</a></li>
+                        <li><a href="#">Bakery</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Help & Support</h3>
+                    <ul>
+                        <li><a href="#">Contact Us</a></li>
+                        <li><a href="#">FAQ</a></li>
+                        <li><a href="#">Return Policy</a></li>
+                        <li><a href="#">Terms & Conditions</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Download App</h3>
+                    <ul>
+                        <li><a href="#">iOS</a></li>
+                        <li><a href="#">Android</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2026 Thinkit. All rights reserved.</p>
+                <div class="social-links">
+                    <a href="#">📘</a>
+                    <a href="#">𝕏</a>
+                    <a href="#">📷</a>
+                    <a href="#">▶️</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../../js/main.js"></script>
+    <script type="module">
+        import { StorageManager } from '../../js/utils/storage.js';
+
+        class CheckoutPage {
+            constructor() {
+                this.cart = [];
+                this.init();
+            }
+
+            async init() {
+                this.setupEventListeners();
+                this.loadCart();
+                this.updateCartBadge();
+            }
+
+            setupEventListeners() {
+                const placeOrderBtn = document.getElementById('placeOrderBtn');
+                if (placeOrderBtn) {
+                    placeOrderBtn.addEventListener('click', () => this.placeOrder());
+                }
+            }
+
+            loadCart() {
+                this.cart = StorageManager.getCart();
+                this.renderOrderSummary();
+            }
+
+            renderOrderSummary() {
+                const orderSummary = document.getElementById('orderSummary');
+
+                if (orderSummary) {
+                    let subtotal = 0;
+                    this.cart.forEach(item => {
+                        subtotal += item.price * item.quantity;
+                    });
+
+                    const deliveryCharge = subtotal >= 499 ? 0 : 40;
+                    const total = subtotal + deliveryCharge;
+
+                    orderSummary.innerHTML = `
+                        <div class="order-items">
+                            ${this.cart.map(item => `
+                                <div class="order-item">
+                                    <span>${item.name} x ${item.quantity}</span>
+                                    <span>₹${(item.price * item.quantity).toFixed(2)}</span>
+                                </div>
+                            `).join('')}
+                        </div>
+                        <div class="order-total">
+                            <div><span>Subtotal:</span> <span>₹${subtotal.toFixed(2)}</span></div>
+                            <div><span>Delivery:</span> <span>₹${deliveryCharge.toFixed(2)}</span></div>
+                            <div style="font-weight: bold;"><span>Total:</span> <span>₹${total.toFixed(2)}</span></div>
+                        </div>
+                    `;
+                }
+            }
+
+            placeOrder() {
+                const fullName = document.getElementById('fullName');
+                const phone = document.getElementById('phone');
+                const email = document.getElementById('email');
+                const address = document.getElementById('address');
+                const city = document.getElementById('city');
+                const postalCode = document.getElementById('postalCode');
+                const paymentMethod = document.getElementById('paymentMethod');
+
+                if (!fullName || !phone || !email || !address || !city || !postalCode || !paymentMethod) {
+                    showToast('Please fill all required fields', 'error');
+                    return;
+                }
+
+                if (phone.value.length !== 10 || isNaN(phone.value)) {
+                    showToast('Please enter a valid 10-digit phone number', 'error');
+                    return;
+                }
+
+                if (!email.value.includes('@')) {
+                    showToast('Please enter a valid email', 'error');
+                    return;
+                }
+
+                const order = {
+                    id: 'TH' + Date.now(),
+                    items: this.cart,
+                    subtotal: this.calculateSubtotal(),
+                    deliveryCharge: this.calculateSubtotal() >= 499 ? 0 : 40,
+                    total: 0, // Will be calculated
+                    deliveryAddress: {
+                        fullName: fullName.value,
+                        phone: phone.value,
+                        email: email.value,
+                        address: address.value,
+                        city: city.value,
+                        postalCode: postalCode.value
+                    },
+                    paymentMethod: paymentMethod.value,
+                    orderDate: new Date().toISOString(),
+                    estimatedDelivery: '15 minutes'
+                };
+
+                order.total = order.subtotal + order.deliveryCharge;
+
+                // Save order
+                let orders = JSON.parse(localStorage.getItem('thinkit_orders') || '[]');
+                orders.push(order);
+                localStorage.setItem('thinkit_orders', JSON.stringify(orders));
+
+                // Clear cart
+                StorageManager.clearCart();
+
+                showToast(`Order placed successfully! Order ID: ${order.id} 🎉`, 'success');
+                setTimeout(() => {
+                    window.location.href = '../profile/profile.html';
+                }, 1500);
+            }
+
+            calculateSubtotal() {
+                return this.cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            }
+
+            updateCartBadge() {
+                const badge = document.getElementById('cartBadge');
+                if (badge && this.cart.length > 0) {
+                    badge.textContent = this.cart.length.toString();
+                    badge.style.display = 'flex';
+                }
+            }
+        }
+
+        window.checkoutPage = new CheckoutPage();
+    </script>
+</body>
+
+</html>

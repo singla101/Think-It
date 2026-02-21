@@ -1,0 +1,24 @@
+{
+    "name": "thinkit-quick-commerce",
+    "version": "1.0.0",
+    "description": "Scalable quick commerce frontend application",
+    "type": "module",
+    "main": "index.html",
+    "scripts": {
+        "dev": "npx serve .",
+        "build": "tsc",
+        "watch": "tsc --watch",
+        "serve": "npx http-server -p 8080 -c-1"
+    },
+    "keywords": [
+        "quick-commerce",
+        "grocery",
+        "ecommerce",
+        "typescript"
+    ],
+    "author": "Thinkit",
+    "license": "MIT",
+    "devDependencies": {
+        "typescript": "^5.9.3"
+    }
+}
